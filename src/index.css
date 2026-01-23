@@ -1,11 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700;900&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --color-neon-cyan: #00ff88;
+  --color-neon-magenta: #ff006e;
+  --color-neon-orange: #ff9500;
+  --color-neon-blue: #00d9ff;
+  --color-neon-purple: #c200ff;
+  --color-bg-dark: #0a0e27;
+  --color-bg-darker: #050810;
+  --color-grid: #1a1f3a;
+  --color-accent: #00ff88;
+  --color-accent-light: #00ffaa;
+  --color-marked: #00ff88;
+  --color-marked-border: #00ff88;
+  --color-bingo: #ff006e;
 }
 
 html,
@@ -16,6 +25,123 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--color-bg-darker) 0%, #1a0a2e 50%, var(--color-bg-dark) 100%);
+  color: #e0f0ff;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Neon glow utilities */
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px var(--color-neon-cyan), 0 0 16px var(--color-neon-cyan), 0 0 24px rgba(0, 255, 136, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 12px var(--color-neon-cyan), 0 0 20px var(--color-neon-cyan), 0 0 32px rgba(0, 255, 136, 0.5);
+  }
+}
+
+@keyframes neon-glow-magenta {
+  0%, 100% {
+    text-shadow: 0 0 8px var(--color-neon-magenta), 0 0 16px var(--color-neon-magenta), 0 0 24px rgba(255, 0, 110, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 12px var(--color-neon-magenta), 0 0 20px var(--color-neon-magenta), 0 0 32px rgba(255, 0, 110, 0.5);
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--color-neon-cyan), 0 0 16px var(--color-neon-cyan), inset 0 0 16px rgba(0, 255, 136, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px var(--color-neon-cyan), 0 0 32px var(--color-neon-cyan), inset 0 0 24px rgba(0, 255, 136, 0.2);
+  }
+}
+
+@keyframes pulse-neon-magenta {
+  0%, 100% {
+    box-shadow: 0 0 8px var(--color-neon-magenta), 0 0 16px var(--color-neon-magenta), inset 0 0 16px rgba(255, 0, 110, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px var(--color-neon-magenta), 0 0 32px var(--color-neon-magenta), inset 0 0 24px rgba(255, 0, 110, 0.2);
+  }
+}
+
+@keyframes scan-lines {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes grid-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes square-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes button-glow {
+  0%, 100% {
+    box-shadow: 0 0 12px var(--color-neon-cyan), 0 0 24px rgba(0, 255, 136, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--color-neon-cyan), 0 0 40px rgba(0, 255, 136, 0.7);
+  }
+}
+
+.neon-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 8px var(--color-neon-cyan), 0 0 16px rgba(0, 255, 136, 0.5);
+}
+
+.neon-magenta {
+  color: var(--color-neon-magenta);
+  text-shadow: 0 0 8px var(--color-neon-magenta), 0 0 16px rgba(255, 0, 110, 0.5);
+}
+
+.neon-blue {
+  color: var(--color-neon-blue);
+  text-shadow: 0 0 8px var(--color-neon-blue), 0 0 16px rgba(0, 217, 255, 0.5);
+}
+
+.border-neon-cyan {
+  border-color: var(--color-neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.3), inset 0 0 12px rgba(0, 255, 136, 0.1);
+}
+
+.border-neon-magenta {
+  border-color: var(--color-neon-magenta);
+  box-shadow: 0 0 12px rgba(255, 0, 110, 0.3), inset 0 0 12px rgba(255, 0, 110, 0.1);
+}
+
+.glow-button {
+  box-shadow: 0 0 16px var(--color-neon-cyan), 0 0 32px rgba(0, 255, 136, 0.4);
+  border: 1.5px solid var(--color-neon-cyan);
+}
+
+.glow-button:active {
+  box-shadow: 0 0 24px var(--color-neon-cyan), 0 0 48px rgba(0, 255, 136, 0.6);
 }
